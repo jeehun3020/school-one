@@ -30,13 +30,16 @@
   --fs-display:clamp(2.1rem,4.9vw,4.5rem);
   --fs-display-sm:clamp(2rem,4.4vw,3.4rem);
   --ink-green:#14342A; --ink-green-deep:#0D241C;
-  --paper:#F2F3EE; --paper-shade:#E7E9E1;
-  --ink:#1A211D; --ink-soft:#4A554E;
-  --red-pen:#B93217; --red-pen-light:#F2775C;
+  --paper:#F7F8F2; --paper-shade:#E4E7DC;
+  --ink:#1A211D; --ink-soft:#48534C;
+  --red-pen:#C02F14; --red-pen-light:#FF8A6B;
   --paper-on-ink:#E8EAE2;
-  --rule:#C9CCC2;
-  --paper-bright:#FBFCF8;   /* 눌린 종이의 하이라이트 */
-  --marker:#F0E6B8;         /* 형광펜 자국 */
+  --rule:#C6CABE;
+  --paper-bright:#FCFDF8;
+  --ink-green-mid:#1E6B4F;
+  /* 과목 색 */
+  --sub-social:#1E6B4F; --sub-eng:#1C5C9E; --sub-sci:#0E7490; --sub-math:#96530A;
+  --marker:#FFE96B;         /* 형광펜 자국 */
   --serif:MaruBuriBold,MaruBuri,serif;
   --serif-mid:MaruBuriSemiBold,MaruBuri,serif;
   --sans:"Wanted Sans Variable","Wanted Sans",sans-serif;
@@ -108,6 +111,8 @@ img,svg{display:block}
 .plate-cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:12px}
 .diagram{width:100%;height:auto}
 .dg-line{fill:none;stroke:var(--ink-green);stroke-width:2}
+.dg-b1{stroke:var(--ink-green-mid)} .dg-b2{stroke:var(--sub-eng)} .dg-b3{stroke:var(--sub-math)}
+.dg-n1{fill:var(--ink-green-mid)} .dg-n2{fill:var(--sub-eng)} .dg-n3{fill:var(--sub-math)}
 .dg-line-soft{fill:none;stroke:var(--rule);stroke-width:1}
 .dg-fill{fill:var(--ink-green)}
 .dg-paper{fill:var(--paper)}
@@ -162,7 +167,9 @@ img,svg{display:block}
 
 /* ---------- 통로 ---------- */
 .corridors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
-.corridor{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:30px 26px 34px;background:var(--paper);transition:background 200ms var(--ease)}
+.corridor{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:30px 26px 34px;background:var(--paper);transition:background 200ms var(--ease);border-top:3px solid var(--c,var(--ink-green))}
+.corridor:nth-child(1){--c:var(--ink-green-mid)} .corridor:nth-child(2){--c:var(--sub-eng)} .corridor:nth-child(3){--c:var(--sub-math)}
+.corridor h3{color:var(--c)}
 .corridor:hover{background:var(--paper-shade)}
 .corridor .cnum{font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;color:var(--red-pen);font-variant-numeric:tabular-nums}
 .corridor h3{font-family:var(--serif-mid);font-size:var(--fs-subhead);line-height:1.32;margin:12px 0 10px}
@@ -171,7 +178,7 @@ img,svg{display:block}
 
 /* 지면 조각 — 실제 화면을 인쇄물로 옮긴 것 */
 .frag{border:1px solid var(--rule);background:var(--paper);font-size:var(--fs-micro);line-height:1.6}
-.frag-h{background:var(--ink-green);color:var(--paper);padding:7px 11px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.frag-h{background:var(--c,var(--ink-green));color:var(--paper);padding:7px 11px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
 .frag-b{padding:11px}
 .frag-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
 .frag-row:last-child{border-bottom:none}
@@ -288,23 +295,23 @@ img,svg{display:block}
           </g>
 
           <!-- 세 갈래 -->
-          <path d="M282 196 C330 196 330 92 380 92" class="dg-line branch" style="--len:180"/>
-          <path d="M282 196 H380" class="dg-line branch b2" style="--len:100"/>
-          <path d="M282 196 C330 196 330 300 380 300" class="dg-line branch b3" style="--len:180"/>
+          <path d="M282 196 C330 196 330 92 380 92" class="dg-line dg-b1 branch" style="--len:180"/>
+          <path d="M282 196 H380" class="dg-line dg-b2 branch b2" style="--len:100"/>
+          <path d="M282 196 C330 196 330 300 380 300" class="dg-line dg-b3 branch b3" style="--len:180"/>
 
           <g class="node-in n1">
-            <rect x="380" y="68" width="150" height="48" class="dg-paper" stroke="#14342A" stroke-width="2"/>
-            <text x="392" y="90" class="dg-txt">수업기록</text>
+            <rect x="380" y="68" width="150" height="48" class="dg-paper" stroke="var(--ink-green-mid)" stroke-width="2"/>
+            <text x="392" y="90" class="dg-txt dg-n1">수업기록</text>
             <text x="392" y="105" class="dg-txt-soft">핵심 개념 · 강조 · 다음 시간</text>
           </g>
           <g class="node-in n2">
-            <rect x="380" y="172" width="150" height="48" class="dg-paper" stroke="#14342A" stroke-width="2"/>
-            <text x="392" y="194" class="dg-txt">과제</text>
+            <rect x="380" y="172" width="150" height="48" class="dg-paper" stroke="var(--sub-eng)" stroke-width="2"/>
+            <text x="392" y="194" class="dg-txt dg-n2">과제</text>
             <text x="392" y="209" class="dg-txt-soft">마감 · 제출 형식 · 체크리스트</text>
           </g>
           <g class="node-in n3">
-            <rect x="380" y="276" width="150" height="48" class="dg-paper" stroke="#14342A" stroke-width="2"/>
-            <text x="392" y="298" class="dg-txt">공지</text>
+            <rect x="380" y="276" width="150" height="48" class="dg-paper" stroke="var(--sub-math)" stroke-width="2"/>
+            <text x="392" y="298" class="dg-txt dg-n3">공지</text>
             <text x="392" y="313" class="dg-txt-soft">준비물 · 다음 차시 안내</text>
           </g>
 

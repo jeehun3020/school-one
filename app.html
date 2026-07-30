@@ -14,17 +14,32 @@
   --fs-headline:clamp(1.7rem,3.3vw,2.5rem);
   --fs-display:clamp(2.1rem,4.9vw,4.5rem);
   --fs-display-sm:clamp(2rem,4.4vw,3.4rem);
-  /* 학습지 세계 — DESIGN.md 참조. 기존 토큰 이름을 유지해 앱 전체가 함께 바뀐다 */
-  --primary:#14342A; --primary-hover:#0D241C; --secondary:#2C6B55; --accent:#B93217;
-  --bg:#EDEFE8; --surface:#F2F3EE; --fg:#1A211D; --fg-soft:#4A554E; --fg-muted:#5F6A63;
-  --muted:#E7E9E1; --border:#C9CCC2; --border-strong:#AEB3A8;
-  --danger:#B93217; --danger-bg:#F7E7E2; --success:#14342A; --success-bg:#DFE8E2;
-  --warn:#8A5A12; --warn-bg:#F4EEDF; --info-bg:#E2E8E4; --purple-bg:#F7E7E2;
-  --on-ink:#E8EAE2; --red-on-ink:#F2775C;
-  /* 필기 잉크 4색과 형광펜 자국 */
+  /* ── 지면: 한 단계 밝게. 형광등 아래 갓 뽑은 복사용지 ── */
+  --bg:#EEF0E7; --surface:#F7F8F2; --muted:#E4E7DC;
+  --border:#C6CABE; --border-strong:#A9AFA1;
+  --fg:#1A211D; --fg-soft:#48534C; --fg-muted:#5C6760;
+
+  /* ── 잉크: 먹녹을 앵커로 두고 중간 초록을 하나 더 ── */
+  --primary:#14342A; --primary-hover:#0D241C;
+  --secondary:#1E6B4F;            /* 채도 있는 중간 먹녹 — 활성·강조 */
+  --accent:#C02F14;               /* 채점 볼펜. 이전보다 선명하게 */
+  --on-ink:#E8EAE2; --red-on-ink:#FF8A6B;
+
+  /* ── 상태색: 서로 다른 색상으로 분리한다 ── */
+  --success:#14713F;  --success-bg:#DCEFE1;   /* 제출 완료 */
+  --danger:#C02F14;   --danger-bg:#FBE3DC;    /* 미제출 · 마감 */
+  --warn:#96530A;     --warn-bg:#FAEDD3;      /* 지각 · 주의 */
+  --info:#1C5C9E;     --info-bg:#DCE9F7;      /* 예정 · 안내 */
+  --purple-bg:#FAEDD3;
+
+  /* ── 과목 색: 시간표와 유인물의 과목 구분 ── */
+  --sub-social:#1E6B4F; --sub-eng:#1C5C9E; --sub-sci:#0E7490;
+  --sub-math:#96530A;   --sub-kor:#9B2C4F;
+
+  /* ── 필기 잉크와 형광펜: 형광펜은 실제로 형광이다 ── */
   --ink-blue:#1C4C86; --ink-olive:#4F6B2A; --ink-slate:#3A3F3B;
   --ink-green-mid:#1D4A3B; --ink-ochre:#6B4A0E; --ink-brick:#8A2716; --ink-brick-deep:#7A2412;
-  --marker-y:#F5E9B0; --marker-r:#F6DCD4; --marker-g:#DDE6DC;
+  --marker-y:#FFE96B; --marker-r:#FFB3C7; --marker-g:#A8EFC8;
   --radius:0px; --radius-sm:0px;
   /* 종이에는 흐린 그림자가 없다. 깊이는 인쇄판이 어긋나 생긴다 */
   --shadow:none;
@@ -109,7 +124,7 @@ svg{flex-shrink:0}
 .sb-label{font-size:var(--fs-micro);font-weight:700;color:var(--fg-muted);letter-spacing:.05em;padding:14px 10px 6px}
 .sb-item{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:0;font-size:var(--fs-small);font-weight:600;color:var(--fg-soft);transition:all .14s;margin-bottom:2px;min-height:42px;text-align:left}
 .sb-item:hover{background:var(--muted);color:var(--fg)}
-.sb-item.on{background:var(--info-bg);color:var(--primary)}
+.sb-item.on{background:var(--primary);color:var(--surface)}
 .sb-item .n{margin-left:auto;background:var(--danger);color:#fff;font-size:var(--fs-micro);font-weight:700;border-radius:0;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 5px}
 .sb-item .live-dot{margin-left:auto;width:5px;height:12px;background:var(--danger)}
 }
@@ -178,12 +193,16 @@ svg{flex-shrink:0}
 .sec-title:first-child{margin-top:0}
 .sec-title .spacer{flex:1}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;padding:3px 9px;border-radius:0;white-space:nowrap;border:1px solid currentColor}
-.b-blue{background:var(--info-bg);color:var(--primary)}
+.b-blue{background:var(--info-bg);color:var(--info)}
 .b-green{background:var(--success-bg);color:var(--success)}
 .b-red{background:var(--danger-bg);color:var(--danger)}
 .b-amber{background:var(--warn-bg);color:var(--warn)}
-.b-purple{background:var(--purple-bg);color:var(--accent)}
+.b-purple{background:var(--marker-y);color:#5A3B00;border-color:#C99B12}
 .b-gray{background:var(--muted);color:var(--fg-soft)}
+/* 과목 배지 — 시간표의 과목 구분색 */
+.b-subj{border:none;color:var(--surface);padding:3px 10px}
+.s-social{background:var(--sub-social)} .s-eng{background:var(--sub-eng)}
+.s-sci{background:var(--sub-sci)} .s-math{background:var(--sub-math)} .s-kor{background:var(--sub-kor)}
 .b-live{background:var(--danger);color:#fff}
 .b-live i{width:4px;height:9px;background:#fff;display:inline-block}
 .empty{text-align:center;padding:44px 20px;color:var(--fg-muted)}
@@ -223,6 +242,7 @@ svg{flex-shrink:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:18px;box-shadow:var(--shadow)}
 .stat .sl{font-size:var(--fs-micro);color:var(--fg-soft);font-weight:600;display:flex;align-items:center;gap:6px}
+.stat.k-ok .sv{color:var(--success)} .stat.k-no .sv{color:var(--danger)} .stat.k-due .sv{color:var(--info)}
 .stat .sv{font-family:var(--serif);font-size:var(--fs-stat);font-weight:700;letter-spacing:-.03em;margin:5px 0 2px}
 .stat .sd{font-size:var(--fs-micro);font-weight:600;display:flex;align-items:center;gap:4px}
 
@@ -344,7 +364,7 @@ svg{flex-shrink:0}
 .dd small{font-size:var(--fs-micro);font-weight:600;opacity:.85}
 .dd-u{background:var(--danger-bg);color:var(--danger)}
 .dd-s{background:var(--warn-bg);color:var(--warn)}
-.dd-o{background:var(--info-bg);color:var(--primary)}
+.dd-o{background:var(--info-bg);color:var(--info)}
 .dd-d{background:var(--success-bg);color:var(--success)}
 .task .tb{flex:1;min-width:0}
 .task .t-top{display:flex;align-items:center;gap:7px;margin-bottom:3px;flex-wrap:wrap}
@@ -618,6 +638,8 @@ function toast(msg,type=''){
 function go(route,param){ S.route=route; S.param=param; S.menuOpen=false; save(); render(); window.scrollTo(0,0); }
 function refresh(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
 function dday(dl){ return Math.ceil((new Date(dl.replace(' ','T')) - new Date(TODAY+'T00:00'))/86400000); }
+const SUBJ={'통합사회':'s-social','영어':'s-eng','과학':'s-sci','수학':'s-math','국어':'s-kor'};
+const subjBadge=n=>`<span class="badge b-subj ${SUBJ[n]||'s-social'}">${n}</span>`;
 function acolor(i){ return ['#14342A','#B93217','#2C6B55','var(--ink-ochre)','var(--ink-brick)','var(--ink-green-mid)','var(--ink-olive)','var(--ink-slate)'][i%8]; }
 function now(){ const d=new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function checkFor(a){ return S.studentChecks[a.id] || (a.defaults? a.defaults.map(Boolean) : a.checklist.map(()=>false)); }
@@ -1688,7 +1710,7 @@ function viewTRecordView(){
   <button class="btn btn-ghost btn-sm" onclick="go('t-home')" style="margin-bottom:14px">${I('left',15)} 홈</button>
   <div class="card card-pad" style="margin-bottom:16px">
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-      <span class="badge b-blue">${r.subject}</span>
+      ${subjBadge(r.subject)}
       <span class="badge b-gray">${r.date.slice(5).replace('-','/')} · ${r.period}교시 ${r.cls}</span>
       <span class="badge b-green">${I('check',12)} 학생 공개됨</span>
       <div style="flex:1"></div>
@@ -1908,7 +1930,7 @@ function viewSHome(){
         const d=dday(a.deadline), done=a.submitted, ck=checkFor(a), cd=ck.filter(Boolean).length;
         return `<div class="task ${a.isNew&&!done?'new':''}" onclick="go('s-task','${a.id}')">
           <div class="dd ${done?'dd-d':d<=1?'dd-u':d<=3?'dd-s':'dd-o'}">${done?I('check',20):'D-'+d}<small>${done?'제출됨':a.deadline.slice(5,10).replace('-','/')}</small></div>
-          <div class="tb"><div class="t-top"><span class="badge b-blue">${a.subject}</span>${a.isNew?'<span class="badge b-purple">NEW</span>':''}<h3>${esc(a.title)}</h3></div>
+          <div class="tb"><div class="t-top">${subjBadge(a.subject)}${a.isNew?'<span class="badge b-purple">NEW</span>':''}<h3>${esc(a.title)}</h3></div>
             <div class="td">${esc(a.desc)}</div>
             <div class="meta" style="margin-top:7px"><i>${I('cal',12)} ${a.deadline.slice(0,16)}</i><i>${I('file',12)} ${a.submission}</i><i>${I('checkC',12)} ${cd}/${ck.length}</i></div>
             <div class="bar"><i style="width:${ck.length?cd/ck.length*100:0}%${done?';background:var(--success)':''}"></i></div>
@@ -1920,7 +1942,7 @@ function viewSHome(){
       <div class="sec-title">${I('cal',16)} 오늘 시간표</div>
       <div class="card">
         ${SCHEDULE.map(s=>`<div class="row">
-          <div class="ri" style="background:${s.state==='now'?'var(--info-bg)':'var(--muted)'};color:${s.state==='now'?'var(--primary)':'var(--fg-muted)'};font-weight:800">${s.p}</div>
+          <div class="ri" style="background:${s.state==='now'?'var(--sub-social)':'var(--muted)'};color:${s.state==='now'?'var(--surface)':'var(--fg-muted)'};font-weight:800">${s.p}</div>
           <div class="rb"><b>${s.subject}</b><span>${s.time}</span></div>
           ${s.state==='now'&&live?'<span class="badge b-live"><i></i>LIVE</span>':s.state==='past'?'<span class="badge b-gray">종료</span>':''}
         </div>`).join('')}
@@ -2014,7 +2036,7 @@ function viewSRecord(){
   <button class="btn btn-ghost btn-sm" onclick="go('s-records')" style="margin-bottom:14px">${I('left',15)} 수업기록</button>
   <div class="card card-pad" style="margin-bottom:16px">
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-      <span class="badge b-blue">${r.subject}</span><span class="badge b-gray">${r.date.slice(5).replace('-','/')} · ${r.period}교시</span>
+      ${subjBadge(r.subject)}<span class="badge b-gray">${r.date.slice(5).replace('-','/')} · ${r.period}교시</span>
       ${r.new?'<span class="badge b-purple">NEW</span>':''}</div>
     <h2 style="font-size:var(--fs-subhead);font-weight:800;letter-spacing:-.02em">${esc(r.title)}</h2>
     <p style="color:var(--fg-soft);font-size:var(--fs-small);margin-top:6px">${esc(r.summary)}</p>
@@ -2066,7 +2088,7 @@ function viewSTasks(){
     const d=dday(a.deadline), done=a.submitted, ck=checkFor(a), cd=ck.filter(Boolean).length;
     return `<div class="task" onclick="go('s-task','${a.id}')">
       <div class="dd ${done?'dd-d':d<=1?'dd-u':d<=3?'dd-s':'dd-o'}">${done?I('check',20):'D-'+d}<small>${done?'제출됨':a.deadline.slice(5,10).replace('-','/')}</small></div>
-      <div class="tb"><div class="t-top"><span class="badge b-blue">${a.subject}</span><h3>${esc(a.title)}</h3></div>
+      <div class="tb"><div class="t-top">${subjBadge(a.subject)}<h3>${esc(a.title)}</h3></div>
         <div class="td">${esc(a.desc)}</div>
         <div class="meta" style="margin-top:7px"><i>${I('cal',12)} ${a.deadline.slice(0,16)}</i><i>${I('checkC',12)} ${cd}/${ck.length}</i></div>
         <div class="bar"><i style="width:${ck.length?cd/ck.length*100:0}%${done?';background:var(--success)':''}"></i></div></div>
@@ -2081,7 +2103,7 @@ function viewSTask(){
   <button class="btn btn-ghost btn-sm" onclick="go('s-tasks')" style="margin-bottom:14px">${I('left',15)} 과제</button>
   <div class="card card-pad" style="margin-bottom:16px">
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-      <span class="badge b-blue">${a.subject}</span>
+      ${subjBadge(a.subject)}
       ${a.submitted?'<span class="badge b-green">제출 완료</span>':`<span class="badge ${d<=1?'b-red':'b-amber'}">D-${d} · ${a.deadline.slice(0,16)}</span>`}
       ${a.fromRecord?'<span class="badge b-purple">수업에서 안내됨</span>':''}</div>
     <h2 style="font-size:var(--fs-subhead);font-weight:800;letter-spacing:-.02em">${esc(a.title)}</h2>
