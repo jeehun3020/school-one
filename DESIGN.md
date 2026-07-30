@@ -13,22 +13,61 @@ colors:
   rule: "#C9CCC2"
   paper-shade: "#E7E9E1"
   ink-green-deep: "#0D241C"
+  paper-bright: "#FBFCF8"
+  marker-yellow: "#F0E6B8"
+  marker-red: "#F6DCD4"
+  marker-green: "#DDE6DC"
+  ink-blue: "#1C4C86"
+  ink-olive: "#4F6B2A"
+  ink-slate: "#3A3F3B"
+  ink-ochre: "#6B4A0E"
+  ink-brick: "#8A2716"
 typography:
   display:
     fontFamily: "MaruBuriBold, MaruBuri, serif"
     fontSize: "clamp(2.1rem, 4.9vw, 4.5rem)"
     fontWeight: 700
-    lineHeight: 1.12
-    letterSpacing: "-0.02em"
+    lineHeight: 1.16
+    letterSpacing: "-0.03em"
+  display-sm:
+    fontFamily: "MaruBuriBold, MaruBuri, serif"
+    fontSize: "clamp(2rem, 4.4vw, 3.4rem)"
+    fontWeight: 700
+    lineHeight: 1.22
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "MaruBuriSemiBold, MaruBuri, serif"
-    fontSize: "clamp(1.6rem, 3.4vw, 2.6rem)"
+    fontSize: "clamp(1.7rem, 3.3vw, 2.5rem)"
     fontWeight: 600
     lineHeight: 1.28
+    letterSpacing: "-0.02em"
+  hero:
+    fontFamily: "MaruBuriBold, MaruBuri, serif"
+    fontSize: "2.1rem"
+    fontWeight: 700
+    lineHeight: 1.24
+    letterSpacing: "-0.02em"
+  stat:
+    fontFamily: "MaruBuriBold, MaruBuri, serif"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  section:
+    fontFamily: "MaruBuriSemiBold, MaruBuri, serif"
+    fontSize: "1.5rem"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  subhead:
+    fontFamily: "MaruBuriSemiBold, MaruBuri, serif"
+    fontSize: "1.3rem"
+    fontWeight: 600
+    lineHeight: 1.34
     letterSpacing: "-0.015em"
   title:
     fontFamily: "Wanted Sans Variable, sans-serif"
-    fontSize: "1.05rem"
+    fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.45
     letterSpacing: "-0.01em"
@@ -38,17 +77,23 @@ typography:
     fontWeight: 400
     lineHeight: 1.72
     letterSpacing: "0"
-  label:
+  small:
     fontFamily: "Wanted Sans Variable, sans-serif"
-    fontSize: "0.75rem"  # 12px 하한. 이보다 작은 글자는 쓰지 않는다
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0"
+  micro:
+    fontFamily: "Wanted Sans Variable, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0.14em"
-  serial:
+  diagram:
     fontFamily: "Wanted Sans Variable, sans-serif"
-    fontSize: "0.72rem"
+    fontSize: "12px"
     fontWeight: 600
-    lineHeight: 1
+    lineHeight: 1.3
     letterSpacing: "0.08em"
 rounded:
   none: "0px"
@@ -131,6 +176,13 @@ components:
 - **더 흐린 먹 Muted Ink** (`{colors.ink-muted}`): 메타 정보와 캡션. 지면 위 5.0:1로, 본문 대비 하한을 지키는 가장 옅은 값이다.
 - **역상 지면 Paper on Ink** (`{colors.paper-on-ink}`): 먹녹 위 본문. 회색이 아니라 종이색에서 뽑은 값.
 - **괘선 Rule** (`{colors.rule}`): 1px 인쇄 괘선, 표와 구획의 경계.
+- **밝은 지면 Paper Bright** (`{colors.paper-bright}`): 먹녹 위 버튼의 호버처럼 종이가 한 단계 밝아지는 자리.
+
+### Tertiary
+형광펜과 필기 잉크. 학생이 손으로 남기는 것에만 쓰며, UI의 상태색으로 전용하지 않는다.
+
+- **형광펜 노랑·빨강·초록** (`{colors.marker-yellow}` / `{colors.marker-red}` / `{colors.marker-green}`): 교사가 문장에 표시한 중요·시험·과제 자국.
+- **필기 잉크** (`{colors.ink-blue}` / `{colors.ink-olive}` / `{colors.ink-slate}` / `{colors.ink-ochre}` / `{colors.ink-brick}`): 손필기 펜 색과 학생 번호 칩. 모두 종이 위에서 흰 글자와 4.5:1 이상을 유지하는 어두운 잉크다.
 
 ### Named Rules
 **The Red Pen Rule.** 주홍은 교사가 손으로 표시하는 자리에만 쓴다. 승인, 마감, 미제출, 오프셋 그림자. 어떤 화면에서도 10%를 넘기지 않으며, 장식으로 쓰는 순간 신호이기를 그만둔다.
@@ -148,17 +200,28 @@ components:
 **Character:** 교과서와 유인물의 본문이 명조였던 기억을 제목이 가져가고, 표와 폼에서 또렷해야 하는 몫은 산스가 가져간다. 국내 서비스의 기본값이 된 Pretendard와 골격이 다른 산스를 고른 것은 흔한 인상을 피하기 위한 결정이다.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.1rem, 4.9vw, 4.5rem)`, 1.16): 랜딩의 지면 표제. 한 화면에 하나. 한글은 `word-break:keep-all`로 낱말 중간에서 끊지 않는다.
-- **Headline** (600, `clamp(1.6rem, 3.4vw, 2.6rem)`, 1.28): 구획 표제.
-- **Title** (700, 1.05rem, 1.45): 카드와 행의 제목, 앱 화면 제목.
-- **Body** (400, 1rem, 1.72): 본문. 측정폭 65–75ch.
-- **Label** (700, 0.75rem, 0.14em, 대문자): 구획 라벨, 표 머리행, 상태 배지.
-- **Serial** (600, 0.72rem, 0.08em): 문항 번호, 문서번호, 시각, 학번처럼 세는 값.
+
+이 11단계가 전부다. 코드에는 `--fs-*` 토큰으로 존재하며, 리터럴 크기를 새로 쓰지 않는다.
+
+- **Display** (`--fs-display`, `clamp(2.1rem, 4.9vw, 4.5rem)`): 랜딩의 지면 표제. 한 화면에 하나. 한글은 `word-break:keep-all`로 낱말 중간에서 끊지 않는다.
+- **Display-sm** (`--fs-display-sm`, `clamp(2rem, 4.4vw, 3.4rem)`): 닫는 지면의 표제.
+- **Headline** (`--fs-headline`, `clamp(1.7rem, 3.3vw, 2.5rem)`): 구획 표제. 문항 번호를 같은 크기로 품는다.
+- **Hero** (`--fs-hero`, 2.1rem): 로그인 좌측 표제, 수업 코드 입력처럼 고정 크기 표제.
+- **Stat** (`--fs-stat`, 1.625rem): 지표 수치.
+- **Section** (`--fs-section`, 1.5rem): 앱 화면 제목.
+- **Subhead** (`--fs-subhead`, 1.3rem): 소제목, 슬라이드 표제.
+- **Title** (`--fs-title`, 1.125rem): 행과 카드의 제목.
+- **Body** (`--fs-body`, 1rem): 본문. 측정폭 65–75ch.
+- **Small** (`--fs-small`, 0.875rem): 보조 문구, 메타, 캡션.
+- **Micro** (`--fs-micro`, 0.75rem): 라벨, 배지, 표 머리행, 문항 번호. 하한이다.
+- **Diagram** (`--fs-dg` 12px / `--fs-dg-lg` 14px): SVG 도판 라벨. viewBox 단위이므로 화면에서는 그보다 크게 렌더된다.
 
 ### Named Rules
 **The Item Number Rule.** 문항 번호(`1.`, `2.`)는 순서가 실제로 정보일 때만 붙이고, 표제와 같은 크기로 제목 안에 넣는다. 이 제품에서 순서는 정보다. 수업은 승인을 거쳐 세 갈래로 갈라지고 학생 화면에서 다시 만나며, 번호는 그 경로의 좌표다. 순서가 없는 목록에 번호를 붙이면 장식이 된다.
 
 **The Serif Stays Big Rule.** 명조는 표제에만 쓴다. 표, 폼, 라벨, 14px 이하 어디에도 명조를 내리지 않는다.
+
+**The Ramp Only Rule.** 글자 크기는 `--fs-*` 토큰으로만 지정한다. 새 리터럴 값을 쓰고 싶으면 램프에 단계를 추가하고 이 문서를 함께 고친다.
 
 **The 12px Floor Rule.** 글자는 12px(0.75rem) 아래로 내려가지 않는다. 인쇄물의 작은 라벨을 흉내 내려다 화면에서 읽히지 않는 것이 이 세계의 가장 쉬운 실패다.
 
