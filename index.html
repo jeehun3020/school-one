@@ -13,8 +13,9 @@
     빈칸 밑줄, 흐림 0의 인쇄 오프셋. 둥근 것은 승인 도장 하나뿐. 제목 MaruBuri, 본문 Wanted Sans.
   STORY: 한 번의 수업이 네 번의 입력으로 흩어지는 현실을 보고, 교사 승인이라는 단일 분기점을 지나,
     수업기록·과제·공지 세 갈래가 학생 한 화면에서 다시 만나는 것을 확인하고, 프로토타입을 연다.
-  FIRST VIEWPORT: 좌측 지면 표제와 실행, 우측에 한 줄의 원본이 도장을 지나 세 갈래로 갈라지는 전면 도판.
-    주 실행은 표제 바로 아래 왼쪽.
+  FIRST VIEWPORT: 좌측에 두 줄로 잠긴 워드마크가 지면의 절반을 차지하고, 우측에 한 줄의 원본이
+    도장을 지나 세 갈래로 갈라지는 도판. 설명은 문장이 아니라 도해와 키워드 띠가 진다.
+    주 실행은 워드마크 바로 아래 왼쪽.
   FORM: 학습지·유인물(내 후보 4번, 굴림 지정) + 분기 통로 staging. seed d2aca4a9.
 -->
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
@@ -85,22 +86,57 @@ img,svg{display:block}
 .btn-onink:active{box-shadow:0 0 0 var(--red-pen-light);transform:translate(4px,4px)}
 .btn-sm{padding:11px 20px;font-size:var(--fs-micro);min-height:40px}
 
-/* ---------- 히어로 ---------- */
-.hero{padding:56px 0 96px;position:relative}
-/* 유인물 머리글 — 괘선 사이에 과목·학기가 들어가는 실제 인쇄물의 머리 */
+/* ---------- 히어로: 로고가 지면을 차지한다 ---------- */
+.hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;
+  padding:40px 0 32px;position:relative}
+.hero>*{width:100%}   /* flex 자식이 내용 폭으로 줄지 않게 */
+/* 유인물 머리글 */
 .masthead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
-  padding:9px 0;margin-bottom:34px;font-size:var(--fs-small);color:var(--ink-soft)}
+  padding:9px 0;margin-bottom:clamp(28px,5vh,56px);font-size:var(--fs-small);color:var(--ink-soft)}
 .masthead span:first-child{font-weight:700;color:var(--ink)}
-.hero h1{font-family:var(--serif);font-size:var(--fs-display);line-height:1.16;margin:0;letter-spacing:-.03em;text-wrap:balance}
-.hero h1 .mark{color:var(--red-pen)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:56px;align-items:start;margin-top:40px}
-.hero .sub{font-size:var(--fs-body);color:var(--ink-soft);margin-bottom:30px;max-width:40ch}
-.hero .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.hero .measured{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);display:flex;gap:28px;flex-wrap:wrap}
-.hero .measured div b{display:block;font-family:var(--serif);font-size:var(--fs-section);line-height:1.2;color:var(--ink-green)}
-.hero .measured div span{font-size:var(--fs-micro);color:var(--ink-soft)}
-@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 64px}}
+
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+
+/* 로고 — 지면 표제 자리를 대신한다 */
+.wordmark{font-family:var(--sans);font-weight:800;line-height:.9;letter-spacing:-.045em;
+  font-size:clamp(3.4rem,9vw,8.2rem);color:var(--ink-green);margin:0;display:block}
+.wordmark>span{display:block;white-space:nowrap}
+.wordmark .l2{margin-left:.06em}
+.wordmark .cl{color:var(--red-pen)}
+.wordmark .one{color:var(--ink-green-mid)}
+.tagline{font-family:var(--serif-mid);font-size:clamp(1.15rem,2.1vw,1.85rem);color:var(--ink);
+  margin-top:clamp(16px,2.4vh,26px);letter-spacing:-.02em;line-height:1.34}
+.tagline em{font-style:normal;color:var(--red-pen)}
+
+/* 키워드 — 괘선 위에 얹힌 과목 색 표시 */
+.keys{display:flex;flex-wrap:wrap;gap:0;margin-top:clamp(26px,4vh,44px);
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.keys span{flex:1;display:flex;align-items:center;gap:11px;padding:16px 0 16px 20px;
+  font-size:var(--fs-title);font-weight:700;color:var(--ink);white-space:nowrap;
+  border-left:1px solid var(--rule)}
+.keys span:first-child{padding-left:0;border-left:none}
+
+.keys i{width:10px;height:24px;display:block;flex-shrink:0}
+.keys .k1 i{background:var(--ink-green)} .keys .k2 i{background:var(--ink-green-mid)}
+.keys .k3 i{background:var(--sub-eng)}   .keys .k4 i{background:var(--sub-sci)}
+.keys .k5 i{background:var(--sub-math)}
+
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:clamp(24px,3.4vh,36px)}
+
+/* 하단 증거 띠 */
+.proof{margin-top:auto;padding-top:clamp(24px,4vh,44px);display:flex;gap:clamp(24px,5vw,64px);
+  flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--rule)}
+.proof div{display:flex;align-items:baseline;gap:10px}
+.proof b{font-family:var(--serif);font-size:var(--fs-subhead);color:var(--ink-green);letter-spacing:-.02em}
+.proof span{font-size:var(--fs-micro);color:var(--ink-soft)}
+.proof .mark{color:var(--red-pen)}
+@media(max-width:980px){
+  .hero{min-height:0;padding:32px 0 56px}
+  .hero-top{grid-template-columns:1fr;gap:36px}
+  .keys span{flex:0 0 auto;padding:12px 18px 12px 14px;font-size:var(--fs-small)}
+  .keys span:first-child{padding-left:0}
+}
 
 /* ---------- 분기 도판 ---------- */
 .plate{border:1px solid var(--rule);background:var(--paper);position:relative;padding:26px 24px 22px}
@@ -148,7 +184,11 @@ img,svg{display:block}
 .grid-tbl .n{width:52px;color:var(--red-pen);font-weight:700;font-variant-numeric:tabular-nums}
 .grid-tbl .who{font-weight:700;white-space:nowrap}
 .grid-tbl .again{color:var(--red-pen);font-weight:700;white-space:nowrap}
-@media(max-width:700px){.grid-tbl th:nth-child(3),.grid-tbl td:nth-child(3){display:none}}
+@media(max-width:700px){
+  .grid-tbl th:nth-child(3),.grid-tbl td:nth-child(3){display:none}
+  .grid-tbl th,.grid-tbl td{padding:12px 8px;font-size:var(--fs-micro)}
+  .grid-tbl .n{width:32px}
+}
 
 /* ---------- 먹녹 구획 ---------- */
 .band{background:var(--ink-green);color:var(--paper-on-ink);position:relative;overflow:hidden;padding-inline:var(--pad)}
@@ -253,18 +293,16 @@ img,svg{display:block}
         <span>학교 통합 디지털 운영 플랫폼</span>
         <span>한빛고등학교 · 2026학년도 1학기</span>
       </div>
-      <h1>수업은 한 번 진행하고,<br>기록은 <span class="mark">자동으로</span> 연결한다</h1>
     </div>
-    <div class="wrap hero-grid">
+
+    <div class="wrap hero-top">
       <div>
-        <p class="sub">출결 체크인, 교재 페이지, 교사 메모, 수업 음성. 한 차시에서 나온 것들이 교사 승인을 거쳐 하나의 학습기록으로 묶입니다.</p>
+        <h1 class="wordmark"><span class="l1">SCHOOL</span><span class="l2"><span class="cl">:</span><span class="one">ONE</span></span></h1>
+        <p class="tagline">수업은 한 번, 기록은 <em>자동으로</em>.</p>
+
         <div class="acts">
           <a class="btn btn-primary" href="app.html">프로토타입 열기</a>
           <a class="btn btn-ghost" href="#problem">어떻게 작동하나</a>
-        </div>
-        <div class="measured">
-          <div><b>8분 → 2분 10초</b><span>안내문 1건 등록·배포 · 자체 측정</span></div>
-          <div><b>승인 전 비공개</b><span>교사가 확인해야 학생에게 갑니다</span></div>
         </div>
       </div>
 
@@ -318,6 +356,22 @@ img,svg{display:block}
           <text x="530" y="352" text-anchor="end" class="dg-txt-soft">→ 학생 태블릿 한 화면에서 다시 만납니다</text>
         </svg>
       </div>
+    </div>
+
+    <div class="wrap">
+      <div class="keys">
+        <span class="k1"><i></i>전자 체크인</span>
+        <span class="k2"><i></i>교재 동기화</span>
+        <span class="k3"><i></i>손필기</span>
+        <span class="k4"><i></i>AI 수업기록</span>
+        <span class="k5"><i></i>과제 · 공지</span>
+      </div>
+    </div>
+
+    <div class="wrap proof">
+      <div><b>8분 <span class="mark">→</span> 2분 10초</b><span>안내문 1건 등록·배포 · 자체 측정</span></div>
+      <div><b>승인 전 비공개</b><span>교사가 확인해야 학생에게 갑니다</span></div>
+      <div><b>134만 대</b><span>경기도 보급 스마트단말기</span></div>
     </div>
   </section>
 
