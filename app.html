@@ -85,14 +85,26 @@ svg{flex-shrink:0}
 .auth-side{background:var(--primary);color:#fff;padding:56px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .auth-side::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.07) 31px 32px);pointer-events:none}
 .auth-side::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:1px;background:rgba(242,119,92,.45)}
-.auth-side h1{font-family:var(--serif);font-size:var(--fs-hero);font-weight:700;letter-spacing:-.03em;line-height:1.32;margin-bottom:16px;position:relative}
-.auth-side p{opacity:.82;font-size:var(--fs-body);max-width:400px;position:relative}
-.auth-feats{display:flex;flex-direction:column;gap:14px;margin-top:36px;position:relative}
-.auth-feat{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs-small)}
-.auth-feat .fi{width:32px;height:32px;border-radius:0;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.auth-feat b{display:block;font-weight:600}
-.auth-feat span{opacity:.72;font-size:var(--fs-small)}
-.auth-side .cred{font-size:var(--fs-micro);opacity:.6;position:relative}
+.auth-side .wordmark{font-family:var(--font);font-weight:800;line-height:.9;letter-spacing:-.045em;
+  font-size:clamp(3rem,6.4vw,5.6rem);color:var(--surface);margin:0;position:relative}
+.auth-side .wordmark>span{display:block;white-space:nowrap}
+.auth-side .wordmark .cl{color:var(--red-on-ink)}
+.auth-side .wordmark .one{color:#7FC9A8}
+.auth-side .tag{font-family:var(--serif-mid);font-size:var(--fs-subhead);color:var(--surface);
+  margin-top:20px;letter-spacing:-.02em;position:relative}
+.auth-side .tag em{font-style:normal;color:var(--red-on-ink)}
+/* 키워드 — 괘선으로 나눈 칸 */
+.auth-keys{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;position:relative;
+  border-top:1px solid rgba(232,234,226,.28)}
+.auth-keys span{display:flex;align-items:center;gap:11px;padding:15px 4px;font-size:var(--fs-small);
+  font-weight:700;color:var(--surface);border-bottom:1px solid rgba(232,234,226,.18)}
+.auth-keys span:nth-child(odd){border-right:1px solid rgba(232,234,226,.18);padding-right:16px}
+.auth-keys span:nth-child(even){padding-left:16px}
+.auth-keys i{width:9px;height:22px;display:block;flex-shrink:0}
+.auth-keys .a1 i{background:#7FC9A8} .auth-keys .a2 i{background:#8FBEEA}
+.auth-keys .a3 i{background:#6FC8D8} .auth-keys .a4 i{background:#E8B45C}
+.auth-keys .a5 i{background:var(--red-on-ink)}
+.auth-keys span:last-child:nth-child(odd){grid-column:1/-1;border-right:none}
 .auth-main{display:flex;align-items:center;justify-content:center;padding:40px 32px;background:var(--surface)}
 .auth-box{width:100%;max-width:388px}
 .auth-box h2{font-family:var(--serif-mid);font-size:var(--fs-section);font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
@@ -651,17 +663,17 @@ function viewLogin(){
   return `<div class="auth">
     <div class="auth-side">
       <div>
-        <div style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:var(--fs-title);position:relative">
-          <div class="logo-mark" style="background:var(--surface);color:var(--primary)">S1</div>SCHOOL<span style="color:var(--red-on-ink)">:ONE</span>
-        </div>
+        <div class="logo-mark" style="background:var(--surface);color:var(--primary);position:relative">S1</div>
       </div>
       <div>
-        <h1>수업은 한 번 진행하고,<br>기록은 자동으로 연결한다</h1>
-        <p>출결 체크인부터 교재 공유, 수업 기록, 수행평가까지 한 번의 수업 흐름 안에서 이어집니다.</p>
-        <div class="auth-feats">
-          <div class="auth-feat"><div class="fi">${I('qr',16)}</div><div><b>전자 체크인</b><span>수업 코드로 참여하고 교사가 최종 확인</span></div></div>
-          <div class="auth-feat"><div class="fi">${I('layers',16)}</div><div><b>교재 · 메모 동기화</b><span>교사 화면과 필기를 학생 태블릿에 실시간 공유</span></div></div>
-          <div class="auth-feat"><div class="fi">${I('sparkles',16)}</div><div><b>AI 수업기록</b><span>수업 음성을 핵심 개념 · 과제 · 공지로 정리</span></div></div>
+        <h1 class="wordmark"><span>SCHOOL</span><span><span class="cl">:</span><span class="one">ONE</span></span></h1>
+        <p class="tag">수업은 한 번, 기록은 <em>자동으로</em>.</p>
+        <div class="auth-keys">
+          <span class="a1"><i></i>전자 체크인</span>
+          <span class="a2"><i></i>교재 동기화</span>
+          <span class="a3"><i></i>손필기</span>
+          <span class="a4"><i></i>AI 수업기록</span>
+          <span class="a5"><i></i>과제 · 공지 자동 생성</span>
         </div>
       </div>
       <div class="cred">교육기관 전용 서비스 · 학교 계정으로만 이용할 수 있습니다</div>
