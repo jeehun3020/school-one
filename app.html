@@ -12,6 +12,8 @@
   --fs-micro:.75rem; --fs-small:.875rem; --fs-body:1rem; --fs-title:1.125rem;
   --fs-subhead:1.3rem; --fs-section:1.5rem; --fs-stat:1.625rem; --fs-hero:2.1rem;
   --fs-headline:clamp(1.7rem,3.3vw,2.5rem);
+  --fs-wordmark-sm:clamp(3rem,6.4vw,5.6rem);  /* 로그인 워드마크 */
+  --fs-tagline:clamp(1.15rem,2.1vw,1.85rem);
   --fs-display:clamp(2.1rem,4.9vw,4.5rem);
   --fs-display-sm:clamp(2rem,4.4vw,3.4rem);
   /* ── 지면: 한 단계 밝게. 형광등 아래 갓 뽑은 복사용지 ── */
@@ -86,11 +88,11 @@ svg{flex-shrink:0}
 .auth-side::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.07) 31px 32px);pointer-events:none}
 .auth-side::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:1px;background:rgba(242,119,92,.45)}
 .auth-side .wordmark{font-family:var(--font);font-weight:800;line-height:.9;letter-spacing:-.045em;
-  font-size:clamp(3rem,6.4vw,5.6rem);color:#fff;margin:0;position:relative}
+  font-size:var(--fs-wordmark-sm);color:#fff;margin:0;position:relative}
 .auth-side .wordmark>span{display:block;white-space:nowrap}
 .auth-side .wordmark .cl{color:var(--red-on-ink)}
 .auth-side .wordmark .one{color:#7FC9A8}
-.auth-side .tag{font-family:var(--serif-mid);font-size:var(--fs-subhead);color:#fff;
+.auth-side .tag{font-family:var(--serif-mid);font-size:var(--fs-tagline);color:#fff;
   margin-top:20px;letter-spacing:-.02em;position:relative}
 .auth-side .tag em{font-style:normal;color:#fff}
 /* 키워드 — 괘선으로 나눈 칸 */

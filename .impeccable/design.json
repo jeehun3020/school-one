@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-30T00:00:00.000Z",
+  "generatedAt": "2026-07-30T04:42:11.537013Z",
   "title": "Design System: SCHOOL:ONE",
   "extensions": {
     "colorMeta": {
@@ -9,29 +9,14 @@
         "displayName": "먹녹 Dried Ink Green",
         "canonical": "#14342A",
         "tonalRamp": [
-          "#081410",
-          "#0D241C",
-          "#14342A",
-          "#1D4A3B",
-          "#2C6B55",
-          "#4F9A80",
-          "#8FC4B1",
-          "#D3E6DD"
-        ]
-      },
-      "red-pen": {
-        "role": "secondary",
-        "displayName": "채점 주홍 Red Pen",
-        "canonical": "#B93217",
-        "tonalRamp": [
-          "#3A0F08",
-          "#5C1A0E",
-          "#8A2716",
-          "#B93217",
-          "#D9573B",
-          "#F2775C",
-          "#F7A794",
-          "#FBD8CF"
+          "#123027",
+          "#235B4A",
+          "#34866C",
+          "#44B18F",
+          "#6BC6AA",
+          "#96D7C3",
+          "#C1E7DB",
+          "#EDF8F4"
         ]
       },
       "paper": {
@@ -39,14 +24,14 @@
         "displayName": "복사용지 Copy Paper",
         "canonical": "#F2F3EE",
         "tonalRamp": [
-          "#1A211D",
-          "#333B35",
-          "#4A554E",
-          "#6B766F",
-          "#9BA49C",
-          "#C9CCC2",
-          "#E7E9E1",
-          "#F2F3EE"
+          "#25271B",
+          "#464A34",
+          "#676D4D",
+          "#879066",
+          "#A3AA87",
+          "#BEC3AA",
+          "#D9DCCD",
+          "#F4F4F0"
         ]
       },
       "ink": {
@@ -54,40 +39,343 @@
         "displayName": "먹 Ink",
         "canonical": "#1A211D",
         "tonalRamp": [
-          "#0A0E0C",
-          "#1A211D",
-          "#333B35",
-          "#4A554E",
-          "#6B766F",
-          "#9BA49C",
-          "#C9CCC2",
-          "#E7E9E1"
+          "#1D2521",
+          "#38463E",
+          "#52685B",
+          "#6C8979",
+          "#8CA597",
+          "#AEBFB5",
+          "#CFD9D4",
+          "#F1F4F2"
+        ]
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "채점 주홍 Red Pen",
+        "canonical": "#B93217",
+        "tonalRamp": [
+          "#3B1007",
+          "#701E0E",
+          "#A52D15",
+          "#DA3B1B",
+          "#E86349",
+          "#EF917E",
+          "#F6BEB3",
+          "#FCECE8"
+        ]
+      },
+      "red-pen-light": {
+        "role": "secondary",
+        "displayName": "밝은 주홍 Red Pen on Ink",
+        "canonical": "#F2775C",
+        "tonalRamp": [
+          "#3D0F05",
+          "#751D09",
+          "#AC2A0E",
+          "#E33812",
+          "#F06141",
+          "#F48F79",
+          "#F9BDB0",
+          "#FDEBE7"
+        ]
+      },
+      "paper-on-ink": {
+        "role": "neutral",
+        "displayName": "역상 지면 Paper on Ink",
+        "canonical": "#E8EAE2",
+        "tonalRamp": [
+          "#24261C",
+          "#444935",
+          "#646C4E",
+          "#858E67",
+          "#A1A988",
+          "#BCC2AB",
+          "#D8DBCE",
+          "#F3F4F0"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "흐린 먹 Faded Ink",
+        "canonical": "#4A554E",
+        "tonalRamp": [
+          "#1F2321",
+          "#3B433E",
+          "#56635B",
+          "#728378",
+          "#92A097",
+          "#B1BCB5",
+          "#D1D7D4",
+          "#F1F3F2"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "더 흐린 먹 Muted Ink",
+        "canonical": "#5F6A63",
+        "tonalRamp": [
+          "#1F2321",
+          "#3C423E",
+          "#58625C",
+          "#748179",
+          "#939E97",
+          "#B3BAB5",
+          "#D2D7D4",
+          "#F2F3F2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "괘선 Rule",
+        "canonical": "#C9CCC2",
+        "tonalRamp": [
+          "#22241E",
+          "#414539",
+          "#606555",
+          "#7F8670",
+          "#9CA28F",
+          "#B9BDB0",
+          "#D6D8D1",
+          "#F3F3F1"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "접힌 지면 Paper Shade",
+        "canonical": "#E7E9E1",
+        "tonalRamp": [
+          "#24261C",
+          "#444935",
+          "#646B4F",
+          "#848E68",
+          "#A1A889",
+          "#BCC2AB",
+          "#D8DBCE",
+          "#F3F4F0"
+        ]
+      },
+      "ink-green-deep": {
+        "role": "primary",
+        "displayName": "깊은 먹녹 Deep Ink",
+        "canonical": "#0D241C",
+        "tonalRamp": [
+          "#123126",
+          "#215D48",
+          "#31886A",
+          "#41B48C",
+          "#69C9A7",
+          "#94D9C1",
+          "#C0E8DA",
+          "#ECF8F4"
+        ]
+      },
+      "paper-bright": {
+        "role": "neutral",
+        "displayName": "밝은 지면 Paper Bright",
+        "canonical": "#FBFCF8",
+        "tonalRamp": [
+          "#282E14",
+          "#4C5826",
+          "#6F8238",
+          "#93AC4A",
+          "#ADC270",
+          "#C5D49A",
+          "#DDE5C3",
+          "#F5F7ED"
+        ]
+      },
+      "marker-yellow": {
+        "role": "neutral",
+        "displayName": "형광펜 노랑",
+        "canonical": "#F0E6B8",
+        "tonalRamp": [
+          "#372F0C",
+          "#685916",
+          "#998420",
+          "#CBAE2B",
+          "#DBC356",
+          "#E6D587",
+          "#F0E6B9",
+          "#FBF8EA"
+        ]
+      },
+      "marker-red": {
+        "role": "neutral",
+        "displayName": "형광펜 빨강",
+        "canonical": "#F6DCD4",
+        "tonalRamp": [
+          "#37160B",
+          "#682916",
+          "#9A3D20",
+          "#CB502A",
+          "#DC7556",
+          "#E69D87",
+          "#F0C6B9",
+          "#FBEEEA"
+        ]
+      },
+      "marker-green": {
+        "role": "neutral",
+        "displayName": "형광펜 초록",
+        "canonical": "#DDE6DC",
+        "tonalRamp": [
+          "#1D271C",
+          "#374A35",
+          "#516C4D",
+          "#6A8F66",
+          "#8BAA88",
+          "#ADC3AA",
+          "#CFDBCD",
+          "#F1F4F0"
+        ]
+      },
+      "ink-blue": {
+        "role": "neutral",
+        "displayName": "필기 잉크 청",
+        "canonical": "#1C4C86",
+        "tonalRamp": [
+          "#0B1F37",
+          "#163B68",
+          "#20579A",
+          "#2A73CB",
+          "#5692DC",
+          "#87B2E6",
+          "#B8D2F0",
+          "#EAF1FB"
+        ]
+      },
+      "ink-olive": {
+        "role": "neutral",
+        "displayName": "필기 잉크 올리브",
+        "canonical": "#4F6B2A",
+        "tonalRamp": [
+          "#233013",
+          "#435B24",
+          "#638534",
+          "#82B045",
+          "#9FC56C",
+          "#BBD697",
+          "#D7E7C2",
+          "#F3F8ED"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "필기 잉크 먹회",
+        "canonical": "#3A3F3B",
+        "tonalRamp": [
+          "#202320",
+          "#3C423D",
+          "#59615B",
+          "#768078",
+          "#949D96",
+          "#B4BAB5",
+          "#D3D6D3",
+          "#F2F3F2"
+        ]
+      },
+      "ink-ochre": {
+        "role": "neutral",
+        "displayName": "필기 잉크 황토",
+        "canonical": "#6B4A0E",
+        "tonalRamp": [
+          "#3B2908",
+          "#6F4D0F",
+          "#A47215",
+          "#D9961C",
+          "#E7AF4A",
+          "#EEC77F",
+          "#F5DEB4",
+          "#FCF5E8"
+        ]
+      },
+      "ink-brick": {
+        "role": "neutral",
+        "displayName": "필기 잉크 벽돌",
+        "canonical": "#8A2716",
+        "tonalRamp": [
+          "#391009",
+          "#6D1F11",
+          "#A02D1A",
+          "#D43C22",
+          "#E3644E",
+          "#EB9182",
+          "#F3BFB5",
+          "#FBECE9"
         ]
       }
     },
     "typographyMeta": {
+      "wordmark": {
+        "displayName": "wordmark",
+        "purpose": "랜딩 첫 화면의 워드마크 락업."
+      },
+      "wordmark-sm": {
+        "displayName": "wordmark-sm",
+        "purpose": "앱 로그인 화면의 워드마크."
+      },
+      "tagline": {
+        "displayName": "tagline",
+        "purpose": "워드마크 아래 한 줄."
+      },
       "display": {
-        "displayName": "지면 표제",
-        "purpose": "랜딩의 큰 표제. 한 화면에 하나만."
+        "displayName": "display",
+        "purpose": "랜딩의 지면 표제."
       },
-      "serial": {
-        "displayName": "문항 번호",
-        "purpose": "순서·문서번호·시각·학번처럼 세는 값."
+      "display-sm": {
+        "displayName": "display-sm",
+        "purpose": "닫는 지면의 표제."
       },
-      "label": {
-        "displayName": "인쇄 라벨",
-        "purpose": "구획 라벨, 표 머리행, 상태 배지. 대문자 트래킹 0.14em."
+      "headline": {
+        "displayName": "headline",
+        "purpose": "구획 표제."
+      },
+      "hero": {
+        "displayName": "hero",
+        "purpose": "고정 크기 표제."
+      },
+      "stat": {
+        "displayName": "stat",
+        "purpose": "지표 수치."
+      },
+      "section": {
+        "displayName": "section",
+        "purpose": "앱 화면 제목."
+      },
+      "subhead": {
+        "displayName": "subhead",
+        "purpose": "소제목."
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "행과 카드의 제목."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "본문."
+      },
+      "small": {
+        "displayName": "small",
+        "purpose": "보조 문구, 메타, 캡션."
+      },
+      "micro": {
+        "displayName": "micro",
+        "purpose": "라벨, 배지, 표 머리행. 12px 하한."
+      },
+      "diagram": {
+        "displayName": "diagram",
+        "purpose": "SVG 도판 라벨."
       }
     },
     "shadows": [
       {
         "name": "print-offset",
-        "value": "4px 4px 0 #C6371F",
+        "value": "4px 4px 0 #B93217",
         "purpose": "기본 실행 버튼. 인쇄판이 어긋난 자국. blur 0."
       },
       {
         "name": "print-offset-pressed",
-        "value": "0 0 0 #C6371F",
+        "value": "0 0 0 #B93217",
         "purpose": "눌린 상태. 요소를 4px 이동시켜 도장이 눌리는 감각을 만든다."
       },
       {
@@ -191,58 +479,82 @@
     "rules": [
       {
         "name": "The Red Pen Rule",
-        "body": "주홍은 교사가 손으로 표시하는 자리에만 쓴다. 승인, 마감, 미제출, 오프셋 그림자. 어떤 화면에서도 10%를 넘기지 않는다.",
+        "body": "주홍은 교사가 손으로 표시하는 자리에만 쓴다. 승인, 마감, 미제출, 오프셋 그림자. 어떤 화면에서도 10%를 넘기지 않으며, 장식으로 쓰는 순간 신호이기를 그만둔다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Status Rule",
+        "body": "상태는 명도가 아니라 색상으로 구분한다. 제출 완료는 초록(`{colors.status-done}`), 미제출과 마감은 주홍(`{colors.red-pen}`), 지각은 황토(`{colors.status-late}`), 예정과 안내는 청(`{colors.status-info}`). 먹녹으로 통일하면 한눈에 갈리지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Subject Color Rule",
+        "body": "과목은 시간표의 관습대로 색으로 구분한다. 통합사회 초록, 영어 청, 과학 청록, 수학 황토, 국어 자주. 과목 배지와 교시 칩, 갈래 도해가 같은 색을 공유해 화면 사이의 연결을 만든다.",
         "section": "colors"
       },
       {
         "name": "The Flooded Field Rule",
-        "body": "먹녹은 영역을 통째로 잠글 때만 쓴다. 아이콘 배경이나 얇은 테두리에 흩뿌리지 않는다.",
+        "body": "먹녹은 영역을 통째로 잠글 때만 쓴다. 12px 아이콘 배경이나 얇은 테두리에 흩뿌리면 이 시스템이 아니다.",
         "section": "colors"
       },
       {
         "name": "The No Gray on Color Rule",
-        "body": "색이 깔린 지면 위의 글자는 회색이 될 수 없다. 먹녹 위 본문은 종이색, 주홍이 필요하면 밝은 주홍.",
+        "body": "색이 깔린 지면 위의 글자는 회색이 될 수 없다. 먹녹 위 본문은 `{colors.paper-on-ink}`, 주홍이 필요하면 `{colors.red-pen-light}`.",
         "section": "colors"
       },
       {
         "name": "The Item Number Rule",
-        "body": "문항 번호는 순서가 실제로 정보일 때만 붙인다. 이 제품에서 순서는 정보다.",
+        "body": "문항 번호(`1.`, `2.`)는 순서가 실제로 정보일 때만 붙이고, 표제와 같은 크기로 제목 안에 넣는다. 이 제품에서 순서는 정보다. 수업은 승인을 거쳐 세 갈래로 갈라지고 학생 화면에서 다시 만나며, 번호는 그 경로의 좌표다. 순서가 없는 목록에 번호를 붙이면 장식이 된다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wordmark Lockup Rule",
+        "body": "워드마크는 SCHOOL / :ONE 두 줄 락업이다. 각 줄은 끊지 않으며, 콜론은 채점 주홍, ONE은 밝은 먹녹으로 갈라 로고 자체가 \"여럿을 하나로 모은다\"를 말한다. 워드마크가 선 화면에서 나머지 글자는 모두 같은 흰색(또는 먹빛) 하나로 물러난다.",
         "section": "typography"
       },
       {
         "name": "The Serif Stays Big Rule",
-        "body": "명조는 표제에만. 표, 폼, 라벨, 14px 이하에는 내리지 않는다.",
+        "body": "명조는 표제에만 쓴다. 표, 폼, 라벨, 14px 이하 어디에도 명조를 내리지 않는다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ramp Only Rule",
+        "body": "글자 크기는 `--fs-*` 토큰으로만 지정한다. 새 리터럴 값을 쓰고 싶으면 램프에 단계를 추가하고 이 문서를 함께 고친다.",
+        "section": "typography"
+      },
+      {
+        "name": "The 12px Floor Rule",
+        "body": "글자는 12px(0.75rem) 아래로 내려가지 않는다. 인쇄물의 작은 라벨을 흉내 내려다 화면에서 읽히지 않는 것이 이 세계의 가장 쉬운 실패다.",
         "section": "typography"
       },
       {
         "name": "The Zero Blur Rule",
-        "body": "box-shadow의 blur는 언제나 0이다. 흐림이 들어가면 종이가 아니라 떠 있는 판이 된다.",
+        "body": "`box-shadow`의 blur는 언제나 0이다. 흐림이 들어가는 순간 종이가 아니라 떠 있는 판이 된다.",
         "section": "elevation"
-      },
-      {
-        "name": "The 12px Floor Rule",
-        "body": "글자는 12px(0.75rem) 아래로 내려가지 않는다.",
-        "section": "typography"
       }
     ],
     "dos": [
-      "Do 먹녹을 구획 전체에 붓는다.",
-      "Do 주홍을 교사가 손으로 표시하는 자리에만 쓴다.",
+      "Do 먹녹을 구획 전체에 붓는다. 헤더, 푸터, 강조 띠는 통째로 잠긴다.",
+      "Do 주홍을 교사가 손으로 표시하는 자리에만 쓴다(승인, 마감, 미제출, 오프셋).",
       "Do 그림자의 blur를 0으로 유지한다.",
       "Do 입력 필드를 아래 괘선만으로 만든다.",
-      "Do 색 지면 위 본문에 종이색을 쓴다.",
+      "Do 색 지면 위 본문에 `{colors.paper-on-ink}`를 쓴다.",
       "Do 표제 위 공간을 아래보다 넓게 둔다.",
-      "Do 문항 번호를 순서가 정보인 곳에만 붙인다."
+      "Do 문항 번호를 순서가 정보인 곳에만 붙인다. 번호는 표제와 같은 크기로 제목 안에 넣고, 제목 위에 뜨는 작은 라벨로 두지 않는다.",
+      "Do 상태 표시를 정적으로 둔다. 살아 있는 데이터가 아닌 것에 맥동 애니메이션을 붙이지 않는다."
     ],
     "donts": [
-      "Don't Inter, Roboto, 시스템 기본 글꼴을 쓰지 않는다.",
-      "Don't 파랑이나 보라 계열 그라데이션 배경을 쓰지 않는다.",
+      "Don't Inter, Roboto, 시스템 기본 글꼴을 쓰지 않는다. 제목은 MaruBuri, 본문은 Wanted Sans.",
+      "Don't 파랑이나 보라 계열 그라데이션 배경을 쓰지 않는다. 국내 에듀테크가 이미 파랑이고, 그 인상은 이 제품의 것이 아니다.",
       "Don't 구획 안에 구획을 중첩하지 않는다.",
       "Don't 색이 깔린 지면 위에 회색 본문을 올리지 않는다.",
-      "Don't 튕기는 바운스나 오버슈트 이징을 쓰지 않는다.",
-      "Don't 웃는 학생이나 교실 스톡 사진을 쓰지 않는다.",
-      "Don't 둥근 모서리를 쓰지 않는다. 도장만 예외다.",
-      "Don't 먹녹 지면 위에 진한 주홍을 올리지 않는다."
+      "Don't 튕기는 바운스나 되돌아오는 오버슈트 이징을 쓰지 않는다. 종이는 튕기지 않는다.",
+      "Don't 웃는 학생이나 교실 스톡 사진을 쓰지 않는다. 제품이 실제로 하는 일을 화면으로 보여준다.",
+      "Don't 상태색을 먹녹이나 회색으로 통일하지 않는다. 제출 완료·미제출·지각·예정은 서로 다른 색상이어야 한다.",
+      "Don't 형광펜과 과목색의 채도를 낮추지 않는다. 지면이 차분한 것과 표시가 흐린 것은 다르다.",
+      "Don't 둥근 모서리를 쓰지 않는다. 승인 도장과 펜 색 스와치(잉크 방울)만 예외다.",
+      "Don't 제목 위에 트래킹된 작은 라벨(아이브로)을 얹지 않는다. 머리글이 필요하면 괘선 사이의 문서 머리글로 만든다.",
+      "Don't 먹녹 지면 위에 `{colors.red-pen}`을 올리지 않는다(2.59:1). `{colors.red-pen-light}`로 바꾼다."
     ]
   }
 }

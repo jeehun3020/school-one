@@ -32,6 +32,24 @@ colors:
   ink-ochre: "#6B4A0E"
   ink-brick: "#8A2716"
 typography:
+  wordmark:
+    fontFamily: "Wanted Sans Variable, sans-serif"
+    fontSize: "clamp(3.4rem, 9vw, 8.2rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.045em"
+  wordmark-sm:
+    fontFamily: "Wanted Sans Variable, sans-serif"
+    fontSize: "clamp(3rem, 6.4vw, 5.6rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.045em"
+  tagline:
+    fontFamily: "MaruBuriSemiBold, MaruBuri, serif"
+    fontSize: "clamp(1.15rem, 2.1vw, 1.85rem)"
+    fontWeight: 600
+    lineHeight: 1.34
+    letterSpacing: "-0.02em"
   display:
     fontFamily: "MaruBuriBold, MaruBuri, serif"
     fontSize: "clamp(2.1rem, 4.9vw, 4.5rem)"
@@ -214,8 +232,11 @@ components:
 
 ### Hierarchy
 
-이 11단계가 전부다. 코드에는 `--fs-*` 토큰으로 존재하며, 리터럴 크기를 새로 쓰지 않는다.
+이 14단계가 전부다. 코드에는 `--fs-*` 토큰으로 존재하며, 리터럴 크기를 새로 쓰지 않는다.
 
+- **Wordmark** (`--fs-wordmark`, `clamp(3.4rem, 9vw, 8.2rem)`): 랜딩 첫 화면의 워드마크 락업. SCHOOL과 :ONE을 두 줄로 나누며 각 줄은 `white-space:nowrap`으로 절대 끊지 않는다.
+- **Wordmark-sm** (`--fs-wordmark-sm`, `clamp(3rem, 6.4vw, 5.6rem)`): 앱 로그인 화면의 워드마크. 같은 락업을 절반 폭 패널에 맞춘 값이다.
+- **Tagline** (`--fs-tagline`, `clamp(1.15rem, 2.1vw, 1.85rem)`): 워드마크 바로 아래 한 줄. 워드마크가 선 화면에서 설명은 이 한 줄로 끝낸다.
 - **Display** (`--fs-display`, `clamp(2.1rem, 4.9vw, 4.5rem)`): 랜딩의 지면 표제. 한 화면에 하나. 한글은 `word-break:keep-all`로 낱말 중간에서 끊지 않는다.
 - **Display-sm** (`--fs-display-sm`, `clamp(2rem, 4.4vw, 3.4rem)`): 닫는 지면의 표제.
 - **Headline** (`--fs-headline`, `clamp(1.7rem, 3.3vw, 2.5rem)`): 구획 표제. 문항 번호를 같은 크기로 품는다.
@@ -231,6 +252,8 @@ components:
 
 ### Named Rules
 **The Item Number Rule.** 문항 번호(`1.`, `2.`)는 순서가 실제로 정보일 때만 붙이고, 표제와 같은 크기로 제목 안에 넣는다. 이 제품에서 순서는 정보다. 수업은 승인을 거쳐 세 갈래로 갈라지고 학생 화면에서 다시 만나며, 번호는 그 경로의 좌표다. 순서가 없는 목록에 번호를 붙이면 장식이 된다.
+
+**The Wordmark Lockup Rule.** 워드마크는 SCHOOL / :ONE 두 줄 락업이다. 각 줄은 끊지 않으며, 콜론은 채점 주홍, ONE은 밝은 먹녹으로 갈라 로고 자체가 "여럿을 하나로 모은다"를 말한다. 워드마크가 선 화면에서 나머지 글자는 모두 같은 흰색(또는 먹빛) 하나로 물러난다.
 
 **The Serif Stays Big Rule.** 명조는 표제에만 쓴다. 표, 폼, 라벨, 14px 이하 어디에도 명조를 내리지 않는다.
 

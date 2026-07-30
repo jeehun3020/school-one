@@ -28,6 +28,8 @@
   /* 도판 라벨 — SVG viewBox 단위 */
   --fs-dg:12px; --fs-dg-lg:14px;
   --fs-headline:clamp(1.7rem,3.3vw,2.5rem);
+  --fs-wordmark:clamp(3.4rem,9vw,8.2rem);   /* 워드마크 락업 */
+  --fs-tagline:clamp(1.15rem,2.1vw,1.85rem); /* 워드마크 아래 한 줄 */
   --fs-display:clamp(2.1rem,4.9vw,4.5rem);
   --fs-display-sm:clamp(2rem,4.4vw,3.4rem);
   --ink-green:#14342A; --ink-green-deep:#0D241C;
@@ -100,12 +102,12 @@ img,svg{display:block}
 
 /* 로고 — 지면 표제 자리를 대신한다 */
 .wordmark{font-family:var(--sans);font-weight:800;line-height:.9;letter-spacing:-.045em;
-  font-size:clamp(3.4rem,9vw,8.2rem);color:var(--ink-green);margin:0;display:block}
+  font-size:var(--fs-wordmark);color:var(--ink-green);margin:0;display:block}
 .wordmark>span{display:block;white-space:nowrap}
 .wordmark .l2{margin-left:.06em}
 .wordmark .cl{color:var(--red-pen)}
 .wordmark .one{color:var(--ink-green-mid)}
-.tagline{font-family:var(--serif-mid);font-size:clamp(1.15rem,2.1vw,1.85rem);color:var(--ink);
+.tagline{font-family:var(--serif-mid);font-size:var(--fs-tagline);color:var(--ink);
   margin-top:clamp(16px,2.4vh,26px);letter-spacing:-.02em;line-height:1.34}
 .tagline em{font-style:normal;color:var(--red-pen)}
 
