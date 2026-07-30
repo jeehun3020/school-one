@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-30T00:00:00.000Z",
+  "title": "Design System: SCHOOL:ONE",
+  "extensions": {
+    "colorMeta": {
+      "ink-green": {
+        "role": "primary",
+        "displayName": "먹녹 Dried Ink Green",
+        "canonical": "#14342A",
+        "tonalRamp": [
+          "#081410",
+          "#0D241C",
+          "#14342A",
+          "#1D4A3B",
+          "#2C6B55",
+          "#4F9A80",
+          "#8FC4B1",
+          "#D3E6DD"
+        ]
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "채점 주홍 Red Pen",
+        "canonical": "#B93217",
+        "tonalRamp": [
+          "#3A0F08",
+          "#5C1A0E",
+          "#8A2716",
+          "#B93217",
+          "#D9573B",
+          "#F2775C",
+          "#F7A794",
+          "#FBD8CF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "복사용지 Copy Paper",
+        "canonical": "#F2F3EE",
+        "tonalRamp": [
+          "#1A211D",
+          "#333B35",
+          "#4A554E",
+          "#6B766F",
+          "#9BA49C",
+          "#C9CCC2",
+          "#E7E9E1",
+          "#F2F3EE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "먹 Ink",
+        "canonical": "#1A211D",
+        "tonalRamp": [
+          "#0A0E0C",
+          "#1A211D",
+          "#333B35",
+          "#4A554E",
+          "#6B766F",
+          "#9BA49C",
+          "#C9CCC2",
+          "#E7E9E1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "지면 표제",
+        "purpose": "랜딩의 큰 표제. 한 화면에 하나만."
+      },
+      "serial": {
+        "displayName": "문항 번호",
+        "purpose": "순서·문서번호·시각·학번처럼 세는 값."
+      },
+      "label": {
+        "displayName": "인쇄 라벨",
+        "purpose": "구획 라벨, 표 머리행, 상태 배지. 대문자 트래킹 0.14em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print-offset",
+        "value": "4px 4px 0 #C6371F",
+        "purpose": "기본 실행 버튼. 인쇄판이 어긋난 자국. blur 0."
+      },
+      {
+        "name": "print-offset-pressed",
+        "value": "0 0 0 #C6371F",
+        "purpose": "눌린 상태. 요소를 4px 이동시켜 도장이 눌리는 감각을 만든다."
+      },
+      {
+        "name": "shallow-offset",
+        "value": "2px 2px 0 #14342A",
+        "purpose": "지면 위 강조 구획과 도장 배지."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-print",
+        "value": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+        "purpose": "기본 이징. 오버슈트 없이 감속만."
+      },
+      {
+        "name": "dur-quick",
+        "value": "140ms",
+        "purpose": "호버와 눌림."
+      },
+      {
+        "name": "dur-settle",
+        "value": "420ms",
+        "purpose": "구획 진입과 도장 안착."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "lg",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "기본 실행. 인쇄 오프셋 그림자를 달고, 누르면 오프셋이 사라지며 그만큼 이동한다.",
+      "html": "<button class=\"ds-btn\">수업 시작</button>",
+      "css": ".ds-btn{background:#14342A;color:#F2F3EE;border:none;border-radius:0;padding:15px 30px;font-family:'Wanted Sans Variable',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:4px 4px 0 #B93217;transition:background 140ms cubic-bezier(.22,.61,.36,1),box-shadow 140ms,transform 140ms;cursor:pointer}.ds-btn:hover{background:#0D241C}.ds-btn:active{box-shadow:0 0 0 #B93217;transform:translate(4px,4px)}.ds-btn:focus-visible{outline:2px solid #B93217;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "보조 실행. 지면색 바탕에 먹 테두리, 그림자 없음.",
+      "html": "<button class=\"ds-btn-2\">자세히</button>",
+      "css": ".ds-btn-2{background:#F2F3EE;color:#1A211D;border:1px solid #1A211D;border-radius:0;padding:14px 28px;font-family:'Wanted Sans Variable',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background 140ms cubic-bezier(.22,.61,.36,1);cursor:pointer}.ds-btn-2:hover{background:#E7E9E1}.ds-btn-2:focus-visible{outline:2px solid #B93217;outline-offset:2px}"
+    },
+    {
+      "name": "Blank Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "유인물의 빈칸. 사방 테두리 없이 아래 괘선만.",
+      "html": "<label class=\"ds-field\"><span>대상 학급</span><input value=\"1학년 3반\"></label>",
+      "css": ".ds-field{display:block}.ds-field span{display:block;font-family:'Wanted Sans Variable',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4A554E;margin-bottom:6px}.ds-field input{width:100%;background:transparent;border:none;border-bottom:1px solid #C9CCC2;border-radius:0;padding:9px 2px;font-family:'Wanted Sans Variable',sans-serif;font-size:1rem;color:#1A211D}.ds-field input:focus{outline:none;border-bottom:2px solid #14342A}"
+    },
+    {
+      "name": "Approval Seal",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "교사 승인이 끝났음을 표시하는 도장. 이 시스템에서 유일하게 회전과 곡선이 허용된 요소.",
+      "html": "<span class=\"ds-seal\">승인</span>",
+      "css": ".ds-seal{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border:2px solid #B93217;border-radius:999px;color:#B93217;font-family:'Wanted Sans Variable',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;transform:rotate(-8deg)}"
+    },
+    {
+      "name": "Rule Grid Row",
+      "kind": "card",
+      "refersTo": null,
+      "description": "표와 명단의 기본형. 가로 괘선만으로 행을 가른다.",
+      "html": "<div class=\"ds-grid\"><div class=\"ds-head\"><span>학생</span><span>상태</span></div><div class=\"ds-row\"><span>12번 이서아</span><span class=\"ds-mark\">미제출</span></div><div class=\"ds-row\"><span>15번 정시우</span><span>제출 완료</span></div></div>",
+      "css": ".ds-grid{border-top:1px solid #C9CCC2;font-family:'Wanted Sans Variable',sans-serif;color:#1A211D}.ds-head{display:flex;justify-content:space-between;background:#E7E9E1;padding:9px 14px;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4A554E}.ds-row{display:flex;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #C9CCC2;font-size:.92rem;transition:background 140ms}.ds-row:hover{background:#E7E9E1}.ds-mark{color:#B93217;font-weight:700}"
+    },
+    {
+      "name": "Flooded Band",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "먹녹으로 통째로 잠긴 구획. 그 위 본문은 회색이 아니라 종이색.",
+      "html": "<section class=\"ds-band\"><p class=\"ds-num\">03</p><h3>교사 승인 후에만 학생에게 갑니다</h3><p>추출한 결과는 교사가 원문 근거를 확인하고 승인하기 전까지 어떤 학생에게도 표시되지 않습니다.</p></section>",
+      "css": ".ds-band{background:#14342A;color:#E8EAE2;padding:36px;border-radius:0;font-family:'Wanted Sans Variable',sans-serif}.ds-band .ds-num{font-weight:600;font-size:.72rem;letter-spacing:.08em;color:#F2775C;margin:0 0 10px}.ds-band h3{font-family:MaruBuriSemiBold,serif;font-size:1.5rem;line-height:1.3;margin:0 0 10px;color:#F2F3EE}.ds-band p{margin:0;line-height:1.72;color:#E8EAE2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "인쇄된 학습지",
+    "overview": "한국 고등학교에서 매 수업 손에 쥐는 물건은 프린트물이다. 문항 번호가 왼쪽에 붙고, 답을 적을 자리는 밑줄로 비어 있고, 표는 괘선으로 갈리고, 왼쪽 위 모서리는 스테이플로 물려 있다. 교사의 빨간 볼펜과 결재란의 도장만이 검은 인쇄 위에 다른 색으로 얹힌다. SCHOOL:ONE이 없애려는 것이 바로 이 종이이므로, 제품은 그 종이의 문법으로 말한다. 향수가 아니라 인계다. 지면은 형광등 아래 복사용지이며, 잉크는 순검은색이 아니라 마른 등사 잉크의 먹녹이다. 깊이는 그림자가 아니라 두 인쇄판이 어긋나 생긴다.",
+    "keyCharacteristics": [
+      "형광등 아래 복사용지 지면, 마른 등사 잉크의 먹녹, 채점 볼펜의 주홍 하나",
+      "괘선과 문항 번호가 격자를 만든다. 떠 있는 카드가 아니라 구획된 지면",
+      "모서리는 직각. 둥근 것은 도장뿐",
+      "깊이는 흐림 없는 인쇄 오프셋",
+      "제목은 명조, 본문은 산스"
+    ],
+    "rules": [
+      {
+        "name": "The Red Pen Rule",
+        "body": "주홍은 교사가 손으로 표시하는 자리에만 쓴다. 승인, 마감, 미제출, 오프셋 그림자. 어떤 화면에서도 10%를 넘기지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flooded Field Rule",
+        "body": "먹녹은 영역을 통째로 잠글 때만 쓴다. 아이콘 배경이나 얇은 테두리에 흩뿌리지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Gray on Color Rule",
+        "body": "색이 깔린 지면 위의 글자는 회색이 될 수 없다. 먹녹 위 본문은 종이색, 주홍이 필요하면 밝은 주홍.",
+        "section": "colors"
+      },
+      {
+        "name": "The Item Number Rule",
+        "body": "문항 번호는 순서가 실제로 정보일 때만 붙인다. 이 제품에서 순서는 정보다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Serif Stays Big Rule",
+        "body": "명조는 표제에만. 표, 폼, 라벨, 14px 이하에는 내리지 않는다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero Blur Rule",
+        "body": "box-shadow의 blur는 언제나 0이다. 흐림이 들어가면 종이가 아니라 떠 있는 판이 된다.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 12px Floor Rule",
+        "body": "글자는 12px(0.75rem) 아래로 내려가지 않는다.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do 먹녹을 구획 전체에 붓는다.",
+      "Do 주홍을 교사가 손으로 표시하는 자리에만 쓴다.",
+      "Do 그림자의 blur를 0으로 유지한다.",
+      "Do 입력 필드를 아래 괘선만으로 만든다.",
+      "Do 색 지면 위 본문에 종이색을 쓴다.",
+      "Do 표제 위 공간을 아래보다 넓게 둔다.",
+      "Do 문항 번호를 순서가 정보인 곳에만 붙인다."
+    ],
+    "donts": [
+      "Don't Inter, Roboto, 시스템 기본 글꼴을 쓰지 않는다.",
+      "Don't 파랑이나 보라 계열 그라데이션 배경을 쓰지 않는다.",
+      "Don't 구획 안에 구획을 중첩하지 않는다.",
+      "Don't 색이 깔린 지면 위에 회색 본문을 올리지 않는다.",
+      "Don't 튕기는 바운스나 오버슈트 이징을 쓰지 않는다.",
+      "Don't 웃는 학생이나 교실 스톡 사진을 쓰지 않는다.",
+      "Don't 둥근 모서리를 쓰지 않는다. 도장만 예외다.",
+      "Don't 먹녹 지면 위에 진한 주홍을 올리지 않는다."
+    ]
+  }
+}
